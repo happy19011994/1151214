@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>看懂索書號，走進書架就能找到那本書｜圖書分類與實體館藏定位指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e2f2e9;
+      --warning: #944d00;
+      --warning-container: #fef3dc;
+      --error-container: #fbe8e5;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --primary-ledge: #091526;
+      --secondary-ledge: #858686;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 var(--primary-ledge);
+      --button-ground-secondary: 0 2px 0 var(--secondary-ledge);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus treatment */
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Top index header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .index-header__code {
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-md) 0 var(--space-lg);
+      border-bottom: 2px solid var(--outline);
+    }
+    .hero__tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      letter-spacing: 0.02em;
+    }
+    .hero__title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero__lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Navigation index strip */
+    .unit-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .unit-nav__item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-nav__item:hover {
+      background: var(--primary-container);
+      text-decoration: none;
+    }
+    .unit-nav__item:visited {
+      color: var(--on-surface);
+    }
+    .unit-nav__title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      display: block;
+      line-height: 1.35;
+    }
+    .unit-nav__desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    /* Step badges & headings */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .section-block {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-header__kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .section-header__title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .prose-lead {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+    }
+    .inset__title {
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .inset p {
+      margin: 0;
+    }
+
+    /* Grounded buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground-secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--secondary:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Key figure strip */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .figure-tile__label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      display: block;
+    }
+    .figure-tile__value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+      display: block;
+    }
+    .figure-tile__note {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Unit 1: CLC Explorer */
+    .explorer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .clc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .clc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .clc-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 72px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .clc-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .clc-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 6px solid var(--primary);
+    }
+    .clc-btn__head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .clc-btn__code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .clc-btn[aria-pressed="true"] .clc-btn__code {
+      color: var(--on-primary-container);
+    }
+    .clc-btn__name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .clc-btn__rhyme {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .clc-detail {
+      background: var(--surface-container-low);
+      border-top: var(--top-index-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .clc-detail__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .clc-detail__code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .clc-detail__en {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 4-level hierarchy staircase */
+    .hierarchy-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hierarchy-step {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-left: 4px solid var(--data-1);
+    }
+    .hierarchy-step[data-level="1"] { border-left-color: var(--primary); }
+    .hierarchy-step[data-level="2"] { border-left-color: var(--tertiary); margin-left: var(--space-sm); }
+    .hierarchy-step[data-level="3"] { border-left-color: var(--data-3); margin-left: var(--space-md); }
+    .hierarchy-step[data-level="4"] { border-left-color: var(--data-2); margin-left: var(--space-lg); }
+    .hierarchy-step__level {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .hierarchy-step__content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .hierarchy-step__num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .example-books {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .example-book-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.95rem;
+    }
+    .example-book-row__call {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Unit 1B: Quick Topic Quiz */
+    .topic-quiz {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-quiz__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .topic-card {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: var(--inset-rule);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .topic-card__options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .topic-card__feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm);
+      background: var(--background);
+      border-left: 4px solid var(--outline-variant);
+    }
+    .topic-card__feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .topic-card__feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Unit 2: Call Number Anatomy */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .spine-stage {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .spine-book-wrapper {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .book-spine-visual {
+      width: 148px;
+      min-height: 360px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .book-spine-visual__title {
+      writing-mode: vertical-rl;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      color: var(--on-primary);
+      padding: var(--space-sm) 0;
+    }
+    .call-label-box {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .call-label-box__caption {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      text-align: left;
+    }
+    .call-tokens {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .call-token-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .call-token {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .call-token:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .call-token[aria-pressed="true"] {
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    .anatomy-parts {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .anatomy-card {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+    }
+    .anatomy-card:hover {
+      background: var(--surface-container-low);
+    }
+    .anatomy-card[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+    }
+    .anatomy-card__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .anatomy-card__name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .anatomy-card__val {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .anatomy-card[aria-pressed="true"] .anatomy-card__val {
+      color: var(--on-primary-container);
+    }
+    .anatomy-card__desc {
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Unit 2B: 5-stroke Author Number Builder */
+    .lab-box {
+      background: var(--surface-container-low);
+      border-top: var(--top-index-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .stroke-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stroke-char-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stroke-char-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .stroke-char-card__char {
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+    .stroke-char-card__sum {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .stroke-pick-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stroke-pick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stroke-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stroke-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .lab-result-bar {
+      background: var(--background);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lab-result-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comparison table (Handbook ruled table) */
+    .handbook-table-wrap {
+      overflow-x: auto;
+    }
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .handbook-table th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Unit 3: Shelf Locator & Sorting Challenge */
+    .challenge-panel {
+      background: var(--surface-container-low);
+      border-top: var(--top-index-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .target-book-banner {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .target-book-banner__call {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .zone-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Physical Shelf Simulation */
+    .shelf-viewport {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      overflow-x: auto;
+    }
+    .shelf-direction-note {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .shelf-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      min-height: 250px;
+      padding-bottom: var(--space-sm);
+      border-bottom: 10px solid var(--primary);
+    }
+    .shelf-book {
+      width: 96px;
+      min-height: 220px;
+      flex-shrink: 0;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+    .shelf-book--active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .shelf-book--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .shelf-book--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .shelf-book__title {
+      writing-mode: vertical-rl;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--on-surface);
+      max-height: 112px;
+      overflow: hidden;
+    }
+    .shelf-book__sticker {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: 4px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .shelf-slot-btn {
+      width: 52px;
+      min-height: 210px;
+      flex-shrink: 0;
+      background: var(--background);
+      border: 2px dashed var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: var(--space-xs);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .shelf-slot-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-style: solid;
+    }
+    .shelf-slot-btn[aria-pressed="true"] {
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      border-style: solid;
+      border-color: var(--outline);
+    }
+
+    .sort-controls {
+      display: flex;
+      gap: var(--space-sm);
+      width: 100%;
+      justify-content: center;
+    }
+    .sort-move-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sort-move-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .sort-move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Container & Responsive queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .hierarchy-step {
+        grid-template-columns: 1fr;
+      }
+      .hierarchy-step[data-level="2"],
+      .hierarchy-step[data-level="3"],
+      .hierarchy-step[data-level="4"] {
+        margin-left: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .clc-layout,
+      .anatomy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .clc-grid {
+        grid-template-columns: 1fr;
+      }
+      .shelf-book {
+        width: 84px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <header class="index-header" role="banner">
+      <span>圖書館尋書實務指南 · LIBRARY WAYFINDING HANDBOOK</span>
+      <span class="index-header__code">中文圖書分類法（CLC 2007）｜索書號實務</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero__tag-row">
+        <span class="status-tag">讀者自學手冊</span>
+        <span class="status-tag">實體館藏定位</span>
+      </div>
+      <h1 id="page-title" class="hero__title">看懂索書號，走進書架就能找到那本書</h1>
+      <p class="hero__lede">
+        查完圖書館館藏目錄後，真正考驗讀者的往往是最後一哩路：書背上的那串數字與符號究竟代表哪一排書架？本指南分為三個單元，帶您從《中文圖書分類法》的十大類地圖出發，拆解索書號的每一個組成元件，並在互動模擬書架上實戰演練排架與尋書。
+      </p>
+
+      <div class="figure-row" aria-label="學習重點摘要">
+        <div class="figure-tile">
+          <span class="figure-tile__label">分類架構</span>
+          <span class="figure-tile__value">10 大類</span>
+          <p class="figure-tile__note">000 總類至 900 藝術類，涵蓋全人類知識領域。</p>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">索書號核心</span>
+          <span class="figure-tile__value">6 大元件</span>
+          <p class="figure-tile__note">特藏號、分類號、作者號、區分號、年代與冊複本號。</p>
+        </div>
+        <div class="figure-tile">
+          <span class="figure-tile__label">書架挑戰進度</span>
+          <span class="figure-tile__value" id="hero-progress-val">0 / 6</span>
+          <p class="figure-tile__note" id="hero-progress-note">完成下方單元三互動關卡以紀錄學習進度。</p>
+        </div>
+      </div>
+
+      <nav class="unit-nav" aria-label="單元導覽" style="margin-top: var(--space-lg);">
+        <a class="unit-nav__item" href="#unit-1">
+          <span class="step-badge">01</span>
+          <span>
+            <span class="unit-nav__title">中文圖書分類法十大類與架構</span>
+            <span class="unit-nav__desc">探索 000–900 大類、記憶口訣與四級層屬細分</span>
+          </span>
+        </a>
+        <a class="unit-nav__item" href="#unit-2">
+          <span class="step-badge">02</span>
+          <span>
+            <span class="unit-nav__title">索書號圖解與組成元素拆解</span>
+            <span class="unit-nav__desc">點擊書標逐項解析，動手試算首尾五筆作者號</span>
+          </span>
+        </a>
+        <a class="unit-nav__item" href="#unit-3">
+          <span class="step-badge">03</span>
+          <span>
+            <span class="unit-nav__title">實體書架定位與排序互動挑戰</span>
+            <span class="unit-nav__desc">破解小數點逐位比較陷阱，完成尋書與排架任務</span>
+          </span>
+        </a>
+      </nav>
+    </section>
+
+    <main>
+      <!-- UNIT 1 -->
+      <section id="unit-1" class="section-block" aria-labelledby="unit-1-title">
+        <div class="section-header">
+          <div class="section-header__kicker">
+            <span class="step-badge">01</span>
+            <span>UNIT 01 · 中文圖書分類法（CLC）</span>
+          </div>
+          <h2 id="unit-1-title" class="section-header__title">十大類知識地圖：圖書館如何「同其所同、異其所異」</h2>
+        </div>
+
+        <p class="prose-lead">
+          圖書分類的核心精神是「將同類書置於一處、性質相關的書置於鄰近」，讓讀者得以「即類求書」。臺灣公共圖書館與大專圖書館最常採用的《中文圖書分類法》（原名《中國圖書分類法》，1929 年劉國鈞仿杜威十進分類法編訂，後由賴永祥修訂，並於 2007 年由國家圖書館更名維護），將人類知識劃分為 000 到 900 的十大類，主表共收錄約 24,000 個類目。
+        </p>
+
+        <div class="inset">
+          <p class="inset__title">找書線索小知識：翻開書本版權頁的「預行編目（CIP）」</p>
+          <p>
+            當您手邊有一本新書，想知道它屬於哪一類時，可以翻開書名頁背面（或版權頁），尋找「國家圖書館出版品預行編目（CIP）資料」。例如繪本《星期六的圖書館》在 CIP 欄位底端印有 <strong>874.599</strong>，代表該書被建議歸入「800 語言文學類 → 874 美國文學 → .599 兒童圖畫故事書」。
+          </p>
+        </div>
+
+        <div class="explorer-toolbar">
+          <div>
+            <h3 class="sub-heading" style="margin: 0;">點擊大類磚，透視「基本大綱 → 簡表 → 綱目表 → 詳表」四級層級</h3>
+          </div>
+          <button type="button" class="button--secondary" id="toggle-rhyme-btn" aria-pressed="true" onclick="toggleRhymeDisplay()">
+            顯示記憶口訣：開啟
+          </button>
+        </div>
+
+        <div class="clc-layout card-wrapper">
+          <div class="clc-grid" id="clc-class-grid" role="group" aria-label="中文圖書分類法十大類選單"></div>
+
+          <div class="clc-detail" id="clc-detail-panel" aria-live="polite">
+            <!-- Populated by renderClcDetail() -->
+          </div>
+        </div>
+
+        <div class="topic-quiz">
+          <div>
+            <h3 class="sub-heading">隨堂直覺測驗：這本書該去哪一區書架找？</h3>
+            <p class="prose-lead">選出最符合書名的中文圖書分類法大類，立刻確認您的主題判斷。</p>
+          </div>
+          <div class="topic-quiz__cards" id="unit1-quiz-grid"></div>
+        </div>
+      </section>
+
+      <!-- UNIT 2 -->
+      <section id="unit-2" class="section-block" aria-labelledby="unit-2-title">
+        <div class="section-header">
+          <div class="section-header__kicker">
+            <span class="step-badge">02</span>
+            <span>UNIT 02 · 索書號解剖室</span>
+          </div>
+          <h2 id="unit-2-title" class="section-header__title">書背上的身分證：拆解索書號的六大組成元素</h2>
+        </div>
+
+        <p class="prose-lead">
+          分類號只能告訴我們「這本書屬於哪個學科」，但同一學科可能有一千本書。為了讓每一本書在書架上擁有唯一且不重複的位置，圖書館會將<strong>特藏號、分類號、作者號、同類書區分號（作者區分號、作品號）、年代號、冊次號與複本號</strong>組合成完整的「索書號」，印製於書背下方的書標上。
+        </p>
+
+        <div>
+          <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">切換館藏實例，觀察不同書籍的書標結構：</span>
+          <div class="preset-row" id="anatomy-preset-row" role="group" aria-label="索書號案例預設"></div>
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="spine-stage">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="status-tag" id="anatomy-case-tag">完整參考書索書號</span>
+              <span class="field-hint">點擊書標上的任一行或符號</span>
+            </div>
+
+            <div class="spine-book-wrapper">
+              <div class="book-spine-visual" aria-label="圖書書背示意">
+                <span style="font-family: var(--font-label); font-size: 0.7rem; opacity: 0.85;">LIB · CLC</span>
+                <span class="book-spine-visual__title" id="spine-book-title">社會統計年鑑</span>
+                <div class="call-label-box">
+                  <span class="call-label-box__caption">書標 CALL NO.</span>
+                  <div class="call-tokens" id="spine-call-tokens"></div>
+                </div>
+              </div>
+
+              <div style="flex: 1; min-width: 180px; display: grid; gap: var(--space-sm);">
+                <div>
+                  <span class="field-hint">目前選取元素</span>
+                  <h3 class="sub-heading" id="anatomy-focus-title" style="margin: var(--space-xs) 0;">特藏號（R）</h3>
+                  <p id="anatomy-focus-desc" style="margin: 0; font-size: 0.95rem;"></p>
+                </div>
+                <div class="inset" style="padding: var(--space-sm) var(--space-md);">
+                  <span class="field-hint" style="display: block;">尋書實戰意義</span>
+                  <p id="anatomy-focus-tip" style="margin: 0; font-weight: 600; font-size: 0.95rem;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anatomy-parts" id="anatomy-parts-list" role="group" aria-label="索書號組成元件列表"></div>
+        </div>
+
+        <!-- Author Code Lab -->
+        <div class="lab-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <div>
+              <h3 class="sub-heading" style="margin: 0;">互動實驗室：國家圖書館「首尾五筆作者號」取碼器</h3>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+                作者號 =「作者時代號（1碼）」＋「姓名三字的首尾五筆和數（3碼）」。五筆代碼為：<strong>1 點(、) · 2 橫(一) · 3 直(丨) · 4 撇(丿) · 5 捺(ㄟ)</strong>。
+              </p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="button--secondary" onclick="loadAuthorPreset('lin')">套用範例：林語堂</button>
+              <button type="button" class="button--secondary" onclick="loadAuthorPreset('cca')">套用範例：文建會（團體簡稱）</button>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="field-group">
+              <label class="field-label" for="author-era-select">1. 選擇作者時代號（中國時代表）</label>
+              <select id="author-era-select" class="field-select" onchange="updateAuthorCodeDisplay()">
+                <option value="1">1 — 先秦；上古</option>
+                <option value="2">2 — 漢及三國；中古</option>
+                <option value="3">3 — 晉及南北朝</option>
+                <option value="4">4 — 唐及五代</option>
+                <option value="5">5 — 宋及遼金元；近古</option>
+                <option value="6">6 — 明</option>
+                <option value="7">7 — 清；近代</option>
+                <option value="8" selected>8 — 民國；現代</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="author-name-input">2. 輸入三字姓名或機關簡稱（楷書字形）</label>
+              <input type="text" id="author-name-input" class="field-input" maxlength="6" value="林語堂" oninput="handleAuthorNameInput(this.value)">
+            </div>
+          </div>
+
+          <div class="stroke-grid" id="stroke-chars-grid"></div>
+
+          <div class="lab-result-bar">
+            <div>
+              <span class="field-hint">計算結果（時代號 ＋ 三字首尾筆和數）</span>
+              <div style="font-weight: 700;" id="lab-formula-text">8（民國現代）＋ 林(2+5=7) ＋ 語(1+2=3) ＋ 堂(3+2=5)</div>
+            </div>
+            <div class="lab-result-code" id="lab-result-code">8735</div>
+          </div>
+        </div>
+
+        <!-- Distinction rules & special cases -->
+        <div>
+          <h3 class="sub-heading">同類書排列的關鍵符號：區分號、四角號碼與傳記特例</h3>
+          <div class="handbook-table-wrap">
+            <table class="handbook-table">
+              <thead>
+                <tr>
+                  <th>規則或符號</th>
+                  <th>寫法範例</th>
+                  <th>用途與實務說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>作者區分號（冒號 :）</strong></td>
+                  <td class="mono-cell">192.1 8335<br>192.1 8335:2</td>
+                  <td>不同作者在同分類號下碰巧算出相同作者號（例如松下幸之助與馬爾騰的首尾五筆皆為 8335），第二位起加 <code>:2</code>、<code>:3</code> 依自然數序區別。</td>
+                </tr>
+                <tr>
+                  <td><strong>作品號（槓號 -）</strong></td>
+                  <td class="mono-cell">192.1 8335<br>192.1 8335-2<br>192.1 8335-3</td>
+                  <td>同一作者在同一分類號下的多部不同著作，自第二部起加 <code>-2</code>、<code>-3</code> 依自然數序排列（例：松下幸之助的三本修身勵志散文）。</td>
+                </tr>
+                <tr>
+                  <td><strong>四角號碼著者號</strong></td>
+                  <td class="mono-cell">191.9 8025-4<br>0401 / 8010</td>
+                  <td>部分大專圖書館（如輔大）採用王雲五四角號碼（歌訣：一橫二垂三點捺，點下帶橫變零頭，叉四插五方塊六，七角八八小是九），西文作者則依羅馬字母號碼表取 4 碼（如 Henry, O. B. 取 <code>0401</code>）。</td>
+                </tr>
+                <tr>
+                  <td><strong>傳記作品改取「被傳者號」</strong></td>
+                  <td class="mono-cell">005.31 3832<br>005.31 1200</td>
+                  <td>為使同一傳主的傳記集中於一處，傳記作品依「傳主」而非「寫書作者」取區分號；研究者（作者）號碼再另行輔助排序。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNIT 3 -->
+      <section id="unit-3" class="section-block" aria-labelledby="unit-3-title">
+        <div class="section-header">
+          <div class="section-header__kicker">
+            <span class="step-badge">03</span>
+            <span>UNIT 03 · 實體書架實戰挑戰</span>
+          </div>
+          <h2 id="unit-3-title" class="section-header__title">走上書架前必學：小數點逐位比較與排架挑戰</h2>
+        </div>
+
+        <div class="inset">
+          <p class="inset__title">書架排架三條黃金法則（先看再找，不會迷路）</p>
+          <p>
+            <strong>1. 特藏號先分區：</strong>遇到 <code>R</code>（參考書）等特藏符號，先確認該館的專屬館藏區，不要在一般開架書庫空找。<br>
+            <strong>2. 分類號逐位比，不是比大小：</strong>小數點後方請從左到右「一位一位比較」。<code>361.325</code> 排在 <code>361.4</code> 的<strong>左邊（前面）</strong>，因為第一位小數 <code>3 &lt; 4</code>。<br>
+            <strong>3. 同分類號依序比對：</strong>先比作者號數值（小到大）→ 無區分號優先於 <code>:2</code>（作者區分號按自然數序 2, 3…10 排）→ 再比 <code>-2</code>（作品號）→ 年代號 → 冊次 <code>v.</code> → 複本 <code>c.</code>。
+          </p>
+        </div>
+
+        <div class="challenge-panel" id="unit3-challenge-panel">
+          <div class="challenge-header">
+            <div class="mode-switch" role="group" aria-label="挑戰模式切換">
+              <button type="button" class="button--secondary" id="mode-locate-btn" aria-pressed="true" onclick="switchChallengeMode('locate')">
+                模式 A：尋書插入定位（4 關）
+              </button>
+              <button type="button" class="button--secondary" id="mode-sort-btn" aria-pressed="false" onclick="switchChallengeMode('sort')">
+                模式 B：書架整理員排序（2 關）
+              </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="status-tag" id="challenge-score-tag">已完成 0 / 6 關</span>
+              <button type="button" class="button--secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+                <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                <span id="reset-progress-label">重設挑戰紀錄</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Level selector pills -->
+          <div class="preset-row" id="level-selector-row" role="group" aria-label="關卡選單"></div>
+
+          <!-- Target / Instruction Banner -->
+          <div class="target-book-banner" id="challenge-banner">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Zone selector for Locate mode when needed -->
+          <div id="zone-selector-wrap" class="zone-selector" style="display: none;">
+            <span class="field-label">步驟 1：先選擇正確的館藏區域</span>
+            <button type="button" class="button--secondary" id="zone-general-btn" aria-pressed="true" onclick="selectShelfZone('general')">一般開架書庫</button>
+            <button type="button" class="button--secondary" id="zone-ref-btn" aria-pressed="false" onclick="selectShelfZone('reference')">R 參考書專區</button>
+          </div>
+
+          <!-- Shelf Viewport -->
+          <div class="shelf-viewport">
+            <div class="shelf-direction-note">
+              <span>← 較小（書架左端起始）</span>
+              <span id="shelf-zone-label">目前檢視：一般開架書庫</span>
+              <span>較大（書架右端延伸）→</span>
+            </div>
+            <div class="shelf-row" id="interactive-shelf-row">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Action Bar (Only ONE primary navy button per view!) -->
+          <div class="action-bar">
+            <button type="button" class="button" id="submit-challenge-btn" onclick="submitCurrentChallenge()">
+              <i data-lucide="check" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              <span id="submit-challenge-label">確認這個位置</span>
+            </button>
+            <button type="button" class="button--secondary" id="next-level-btn" onclick="goToNextLevel()" style="display: none;">
+              <span>前往下一關</span>
+              <i data-lucide="arrow-right" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+            </button>
+            <span class="field-hint" id="challenge-hint-text">請在書架上選擇書本之間的插入位置，再按下確認。</span>
+          </div>
+
+          <!-- Feedback Callout -->
+          <div class="inset" id="challenge-feedback-box" aria-live="polite" style="display: none; max-width: 100%;">
+            <p class="inset__title" id="challenge-feedback-title"></p>
+            <p id="challenge-feedback-body"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sources-footer">
+      <strong>參考與知識來源</strong>
+      <span>
+        本學習手冊內容彙整自：國家圖書館《中文圖書分類法》（2007 年版類表編暨首尾五筆著者號取碼規則）、輔仁大學圖書資訊學系「主題分析：中圖法原理」暨「作者號與索書號的取號原則」課程講義（張慧銖等著《主題分析》及國家圖書館編目園地實務案例），以及教育部國小圖書資訊利用教育「認識圖書的結構與功能」教學資料。
+      </span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CLC_CLASSES = [
+      {
+        code: `000`,
+        name: `總類`,
+        en: `Generalities`,
+        rhyme: `0呀0，林林總總是總類`,
+        summary: `收錄不限於單一學科的綜合性資料，包括特藏（善本、學位論文）、目錄學、圖書資訊學、國學、百科全書、期刊、會社博物館學、叢書與群經。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `000`, label: `總類 Generalities` },
+          { level: `簡表（百位類）`, num: `020`, label: `圖書資訊學；檔案學` },
+          { level: `綱目表（千位類）`, num: `023`, label: `圖書館業務 Library affairs` },
+          { level: `詳表（主表含小數）`, num: `023.31`, label: `中文圖書分類（含編目及索書號碼）` }
+        ],
+        examples: [
+          { title: `孫中山傳（傳記依傳主取號實例）`, call: `005.31 3832` },
+          { title: `好書指南（特種書目）`, call: `012.3` },
+          { title: `圖書館學與資訊科學大辭典`, call: `020.4` }
+        ]
+      },
+      {
+        code: `100`,
+        name: `哲學類`,
+        en: `Philosophy`,
+        rhyme: `1呀1，一思一想是哲學`,
+        summary: `涵蓋哲學總論、思想學術、中國哲學、東方與西洋哲學、邏輯學、形上學、心理學（170）、美學與倫理學（含修身勵志作品）。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `100`, label: `哲學類 Philosophy` },
+          { level: `簡表（百位類）`, num: `190`, label: `倫理學 Ethics` },
+          { level: `綱目表（千位類）`, num: `192`, label: `個人倫理；人生哲學` },
+          { level: `詳表（主表含小數）`, num: `192.1`, label: `修身（含勵志散文）` }
+        ],
+        examples: [
+          { title: `創造自己的命運 / 松下幸之助`, call: `192.1 8335` },
+          { title: `生死學十四講 / 余德慧（四角號碼）`, call: `191.9 8025-4` },
+          { title: `普通心理學`, call: `170` }
+        ]
+      },
+      {
+        code: `200`,
+        name: `宗教類`,
+        en: `Religion`,
+        rhyme: `2呀2，神佛信仰是宗教`,
+        summary: `包含宗教學、比較宗教、佛教（220）、道教、基督宗教、伊斯蘭教、其他各教以及神話與術數等信仰文化著作。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `200`, label: `宗教類 Religion` },
+          { level: `簡表（百位類）`, num: `220`, label: `佛教 Buddhism` },
+          { level: `綱目表（千位類）`, num: `221`, label: `經典；藏經` },
+          { level: `詳表（主表含小數）`, num: `221.4`, label: `般若部（金剛經、心經等）` }
+        ],
+        examples: [
+          { title: `世界宗教總論`, call: `210` },
+          { title: `佛學概論`, call: `220` },
+          { title: `希臘羅馬神話故事`, call: `284` }
+        ]
+      },
+      {
+        code: `300`,
+        name: `科學類`,
+        en: `Sciences`,
+        rhyme: `3呀3，數學自然真科學`,
+        summary: `純粹自然科學與數學領域：包含數學、天文學、物理學、化學、地球科學、生物科學（360）、植物學（370）、動物學（380）與人類學（390）。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `300`, label: `科學類 Sciences` },
+          { level: `簡表（百位類）`, num: `360`, label: `生物科學（生命科學）` },
+          { level: `綱目表（千位類）`, num: `361`, label: `普通生物學 General biology` },
+          { level: `詳表（主表含小數）`, num: `361.325`, label: `顯微鏡及其利用` }
+        ],
+        examples: [
+          { title: `古生物學入門`, call: `359` },
+          { title: `臺灣野鳥圖鑑（動物學）`, call: `388.8` },
+          { title: `顯微鏡攝影術`, call: `361.3251` }
+        ]
+      },
+      {
+        code: `400`,
+        name: `應用科學類`,
+        en: `Applied Sciences`,
+        rhyme: `4呀4，發明創造是應用`,
+        summary: `將科學知識轉化為實用技術的學科，涵蓋醫學（410）、家政烹飪（420）、農業、工程學（440）、礦冶、製造工藝、商業與企業管理。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `400`, label: `應用科學類 Applied sciences` },
+          { level: `簡表（百位類）`, num: `440`, label: `工程學 Engineering` },
+          { level: `綱目表（千位類）`, num: `446`, label: `機械工程` },
+          { level: `詳表（主表含小數）`, num: `446.191`, label: `機械標準與規格` }
+        ],
+        examples: [
+          { title: `醫學期刊（410 + 05 複分）`, call: `410.5` },
+          { title: `工程學期刊（保留 0 避衝突）`, call: `440.05` },
+          { title: `日常營養與家政食譜`, call: `427` }
+        ]
+      },
+      {
+        code: `500`,
+        name: `社會科學類`,
+        en: `Social Sciences`,
+        rhyme: `5呀5，我交朋友是社會`,
+        summary: `探討人類社會運作與制度的學門：統計學、教育（520）、禮俗、社會學（540）、經濟、財政、政治、法律與軍事皆歸於此。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `500`, label: `社會科學類 Social sciences` },
+          { level: `簡表（百位類）`, num: `520`, label: `教育總論 Education` },
+          { level: `綱目表（千位類）`, num: `520.9`, label: `教育史（依區域複分）` },
+          { level: `詳表（主表含小數）`, num: `520.92`, label: `中國教育史（取內型 09 歷史，捨外型 07）` }
+        ],
+        examples: [
+          { title: `中國教育史論文集`, call: `520.92` },
+          { title: `臺灣教育史研究`, call: `520.933` },
+          { title: `全球商務文化地圖（跨文化溝通）`, call: `541.4` }
+        ]
+      },
+      {
+        code: `600–700`,
+        name: `史地類`,
+        en: `History & Geography`,
+        rhyme: `6呀6，六朝古都在中國；7呀7，七大奇景世界遊`,
+        summary: `史地類橫跨兩大百位號：600 為中國史地（含地方志 670 與臺灣史地 673.2），700 為世界史地、各國遊記、傳記（780）與考古文物。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `600–700`, label: `史地類 History and Geography` },
+          { level: `簡表（百位類）`, num: `620`, label: `中國斷代史` },
+          { level: `綱目表（千位類）`, num: `628`, label: `民國史` },
+          { level: `詳表（主表含小數）`, num: `628.1`, label: `辛亥革命史料` }
+        ],
+        examples: [
+          { title: `中國歷史叢書（610 + 08 去兩 0）`, call: `618` },
+          { title: `地方志（依第一法或第二法分類）`, call: `670` },
+          { title: `世界文化遺產旅遊誌`, call: `719` }
+        ]
+      },
+      {
+        code: `800`,
+        name: `語言文學類`,
+        en: `Linguistics & Literature`,
+        rhyme: `8呀8，才高八斗是文學`,
+        summary: `包含語言文字學（800–809）、文學總論、中國文學、東方文學、西洋各國文學（小說、詩歌、散文、繪本故事）與新聞學（890）。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `800`, label: `語言文學類 Linguistics and Literature` },
+          { level: `簡表（百位類）`, num: `870`, label: `歐美文學` },
+          { level: `綱目表（千位類）`, num: `874`, label: `美國文學` },
+          { level: `詳表（主表含小數）`, num: `874.599`, label: `美國兒童圖畫故事書` }
+        ],
+        examples: [
+          { title: `星期六的圖書館（CIP 標示類號）`, call: `874.599` },
+          { title: `德語成語詞典（805.2 + 35 複分）`, call: `R 805.235` },
+          { title: `法國小說叢書（仿 873 分）`, call: `876.5708` }
+        ]
+      },
+      {
+        code: `900`,
+        name: `藝術類`,
+        en: `Arts`,
+        rhyme: `9呀9，音樂藝術最長久`,
+        summary: `涵蓋藝術總論、音樂（910）、建築（920）、雕塑（930）、書畫（940）、攝影（950）、應用美術、技藝以及戲劇遊藝（980–990）。`,
+        levels: [
+          { level: `基本大綱（十大類）`, num: `900`, label: `藝術類 Arts` },
+          { level: `簡表（百位類）`, num: `950`, label: `攝影學 Photography` },
+          { level: `綱目表（千位類）`, num: `954`, label: `特種攝影` },
+          { level: `詳表（主表含小數）`, num: `954.8`, label: `顯微攝影圖集` }
+        ],
+        examples: [
+          { title: `顯微攝影圖集（954.8 vs 361.3251 技術）`, call: `954.8` },
+          { title: `古典音樂賞析導論`, call: `910` },
+          { title: `現代建築設計史`, call: `922` }
+        ]
+      }
+    ];
+
+    const UNIT1_QUIZ = [
+      {
+        id: `q1`,
+        prompt: `想查詢《臺灣野生動物圖鑑》，應該前往哪一個大類書架？`,
+        options: [`300 科學類`, `400 應用科學類`, `600 史地類`],
+        answerIndex: 0,
+        explanation: `動物學（380）與生物科學（360）屬於「300 科學類」，若是養殖畜牧才歸入 400 應用科學類。`
+      },
+      {
+        id: `q2`,
+        prompt: `圖書分類中的《德語成語詞典》與美國繪本《星期六的圖書館》，都屬於哪一個大類？`,
+        options: [`000 總類`, `500 社會科學類`, `800 語言文學類`],
+        answerIndex: 2,
+        explanation: `各國語言學（805）與各國文學故事（874）同屬「800 語言文學類」；若是跨學科的普通百科全書才在 000 總類。`
+      },
+      {
+        id: `q3`,
+        prompt: `一本名為《中國教育史論文集》的書，同時含有「歷史（09）」與「論文集（07）」兩種概念，館員會如何歸類？`,
+        options: [`歸入 000 總類的普通論文集`, `依「取內型、捨外型」取教育史 520.92`, `歸入 600 中國歷史類`],
+        answerIndex: 1,
+        explanation: `依通用複分「取內型（內容觀點：歷史 09）、捨外型（編制形式：論文集 07）」原則，歸入「500 社會科學類 → 520.92 中國教育史」。`
+      }
+    ];
+
+    const ANATOMY_PRESETS = [
+      {
+        id: `full`,
+        label: `完整複合索書號（含特藏/區分/冊複本）`,
+        tag: `完整索書號範例`,
+        bookTitle: `社會統計與調查參考全書`,
+        parts: [
+          {
+            key: `special`,
+            token: `R`,
+            line: 0,
+            name: `特藏號（Special Collection）`,
+            desc: `表示此書屬於特定館藏類型或指定典藏區，例如 R 代表參考書（Reference，通常限館內閱覽）、M 或 P 依各館特藏符號表定義。`,
+            tip: `找書第一步！看到 R 請先前往「參考書區」，不要在一般開架書庫搜尋。`
+          },
+          {
+            key: `class`,
+            token: `569.833`,
+            line: 1,
+            name: `分類號（Classification Number）`,
+            desc: `依據《中文圖書分類法》歸納的主題號碼（500 社會科學類下之細目），第三碼與第四碼之間必有一小數點。`,
+            tip: `決定書籍落在哪一排書架。排架時小數點後方「由左到右逐位比較」。`
+          },
+          {
+            key: `author`,
+            token: `8654`,
+            line: 2,
+            name: `作者號（Author Number）`,
+            desc: `將作者（個人或團體）轉換為 4 位數字代碼（首尾五筆或四角號碼法），用來區分同一主題下的不同著作者。`,
+            tip: `同一分類號之下，依作者號數值由小到大排列。`
+          },
+          {
+            key: `author_dist`,
+            token: `:2`,
+            line: 2,
+            name: `作者區分號（:冒號）`,
+            desc: `當同分類號出現不同作者卻算出相同作者號時，自第二位起加上 :2、:3… 以區分不同作者。`,
+            tip: `無冒號者排最前，接著依自然數序 :2、:3 … :10 排列。`
+          },
+          {
+            key: `work_dist`,
+            token: `-4`,
+            line: 2,
+            name: `作品號（-槓號）`,
+            desc: `同一作者在同一分類號下有多部不同著作時，自第二部起加上 -2、-3、-4 區分作品。`,
+            tip: `代表該作者於此類目的第 4 本著作，依自然數序排列。`
+          },
+          {
+            key: `year`,
+            token: `2006`,
+            line: 3,
+            name: `年代號 / 版次號`,
+            desc: `標註作品的出版年份或修訂版次（或具年代性的年鑑年份），區分同書名之不同版本。`,
+            tip: `若書名相同但年份不同，年份較早者排在較前。`
+          },
+          {
+            key: `vol`,
+            token: `v.8`,
+            line: 4,
+            name: `冊次號 / 卷次號（v.）`,
+            desc: `多冊書或套書（例如全套共十冊）中的第 8 冊（Volume 8）。`,
+            tip: `整套書會排在一起，依 v.1、v.2 … v.8 順序拿取所需分冊。`
+          },
+          {
+            key: `copy`,
+            token: `c.2`,
+            line: 5,
+            name: `部次號 / 複本號（c.）`,
+            desc: `表示館藏中同一本書的第二本複本（Copy 2），通常第一本不標示或標為 c.1。`,
+            tip: `若架上第一本被借走，可找緊鄰其後的 c.2 複本。`
+          }
+        ]
+      },
+      {
+        id: `standard`,
+        label: `一般單行本（192.1 8335）`,
+        tag: `最常見一般圖書`,
+        bookTitle: `創造自己的命運`,
+        parts: [
+          {
+            key: `class`,
+            token: `192.1`,
+            line: 0,
+            name: `分類號（192.1 修身）`,
+            desc: `100 哲學類 → 190 倫理學 → 192.1 修身。沒有特藏號代表屬於「一般開架圖書」。`,
+            tip: `直接前往 100 哲學類區書架，找到 192.1 區段。`
+          },
+          {
+            key: `author`,
+            token: `8335`,
+            line: 1,
+            name: `作者號（松下幸之助）`,
+            desc: `首尾五筆著者號為 8335。這是此類書中最標準、簡潔的兩行式書標。`,
+            tip: `在 192.1 的書背群中依數字大小找到 8335。`
+          }
+        ]
+      },
+      {
+        id: `multiwork`,
+        label: `同作者多書（192.1 8335-3）`,
+        tag: `作品號區分實例`,
+        bookTitle: `我的座右銘`,
+        parts: [
+          {
+            key: `class`,
+            token: `192.1`,
+            line: 0,
+            name: `分類號（192.1 修身）`,
+            desc: `與《創造自己的命運》、《路是無限的寬廣》同屬 192.1 修身類。`,
+            tip: `三本書皆會集中於 192.1 同一排架位置。`
+          },
+          {
+            key: `author`,
+            token: `8335`,
+            line: 1,
+            name: `作者號（松下幸之助）`,
+            desc: `三本書皆為同一作者松下幸之助，因此作者號同為 8335。`,
+            tip: `先找到 8335 的作者群。`
+          },
+          {
+            key: `work_dist`,
+            token: `-3`,
+            line: 1,
+            name: `作品號（第 3 部作品）`,
+            desc: `館方依入藏先後賦予作品號：第一本為 8335、第二本為 8335-2、這本《我的座右銘》為 8335-3。`,
+            tip: `請在 8335 與 8335-2 的右方尋找 8335-3。`
+          }
+        ]
+      },
+      {
+        id: `bio`,
+        label: `傳記特例（005.31 3832）`,
+        tag: `依傳主取號實例`,
+        bookTitle: `孫中山傳`,
+        parts: [
+          {
+            key: `class`,
+            token: `005.31`,
+            line: 0,
+            name: `分類號（中山文庫・孫文傳記）`,
+            desc: `000 總類 → 005 中山文庫 → 005.31 孫文傳記。`,
+            tip: `先到 000 總類區的 005.31 位置。`
+          },
+          {
+            key: `author`,
+            token: `3832`,
+            line: 1,
+            name: `被傳者／傳記區分號`,
+            desc: `為將同一位傳主的傳記集中於一處，傳記作品改按「被傳者」取同類書區分號（研究者號記於下一行或輔助排序）。`,
+            tip: `找名人的傳記時，同一人物的各家傳記會靠在一起，非常方便對照閱讀。`
+          }
+        ]
+      }
+    ];
+
+    const STROKES = [
+      { id: 1, label: `1 點(、)` },
+      { id: 2, label: `2 橫(一)` },
+      { id: 3, label: `3 直(丨)` },
+      { id: 4, label: `4 撇(丿)` },
+      { id: 5, label: `5 捺(ㄟ)` }
+    ];
+
+    const KNOWN_CHAR_STROKES = {
+      '中': [3, 3],
+      '文': [1, 5],
+      '目': [3, 2],
+      '錄': [4, 5],
+      '檢': [2, 1],
+      '字': [1, 2],
+      '表': [2, 5],
+      '林': [2, 5],
+      '語': [1, 2],
+      '堂': [3, 2],
+      '建': [2, 5],
+      '會': [4, 2]
+    };
+
+    const LOCATE_LEVELS = [
+      {
+        id: `loc-1`,
+        title: `第 1 關：基礎分類與小數點`,
+        targetTitle: `中國教育史（研究專書）`,
+        targetCall: `520.92 8432`,
+        needsZone: false,
+        correctZone: `general`,
+        books: [
+          { title: `教育學總論`, call: `520 8231` },
+          { title: `各國比較教育`, call: `520.91 8542` },
+          { title: `臺灣教育史`, call: `520.933 8314` },
+          { title: `教育心理研究`, call: `521.1 8621` }
+        ],
+        correctSlot: 2,
+        explanation: `520.92 必須依照小數點後數字逐位比較：520.91 → 520.92 → 520.933（兩者小數點前三位皆為 .9，第三位或第二位比較 1 < 2 < 3），因此放在《各國比較教育》與《臺灣教育史》之間！`
+      },
+      {
+        id: `loc-2`,
+        title: `第 2 關：小數點長度陷阱`,
+        targetTitle: `顯微鏡及其利用`,
+        targetCall: `361.325 8735`,
+        needsZone: false,
+        correctZone: `general`,
+        books: [
+          { title: `生命起源新論`, call: `361.123 8246` },
+          { title: `普通生物實驗`, call: `361.3 8512` },
+          { title: `細胞學基礎`, call: `361.4 8123` },
+          { title: `太空生物學`, call: `361.9 8632` }
+        ],
+        correctSlot: 2,
+        explanation: `最常見的尋書誤區！不能把 .325 當成「325 大於 4」。逐位比較小數點第一位：361.3 → 361.325 → 361.4（因為 3 < 4），所以它排在 361.3 與 361.4 之間！`
+      },
+      {
+        id: `loc-3`,
+        title: `第 3 關：作者區分號與作品號`,
+        targetTitle: `修身與成功之路（馬爾騰第二作）`,
+        targetCall: `192.1 8335:2-2`,
+        needsZone: false,
+        correctZone: `general`,
+        books: [
+          { title: `創造自己的命運`, call: `192.1 8335` },
+          { title: `路是無限的寬廣`, call: `192.1 8335-2` },
+          { title: `馬爾騰勵志散文`, call: `192.1 8335:2` },
+          { title: `靜思語錄選集`, call: `192.1 8335:3` }
+        ],
+        correctSlot: 3,
+        explanation: `同為 192.1 8335 時，無冒號的第一位作者（8335 與其作品 -2）排在前面；遇到第二位作者 8335:2 時，他的第一本書 8335:2 在左，第二本書 8335:2-2 緊接在其右，且在第三位作者 8335:3 之前。`
+      },
+      {
+        id: `loc-4`,
+        title: `第 4 關：特藏分區＋完整索書號`,
+        targetTitle: `社會統計參考手冊（第8冊複本2）`,
+        targetCall: `R 569.833 8654:2-4 2006 v.8 c.2`,
+        needsZone: true,
+        correctZone: `reference`,
+        books: [
+          { title: `社會統計手冊 v.7`, call: `R 569.833 8654:2-4 2006 v.7` },
+          { title: `社會統計手冊 v.8`, call: `R 569.833 8654:2-4 2006 v.8` },
+          { title: `社會統計手冊 v.9`, call: `R 569.833 8654:2-4 2006 v.9` },
+          { title: `社會經濟年鑑`, call: `R 569.84 8211` }
+        ],
+        correctSlot: 2,
+        explanation: `索書號開頭有特藏號 R，必須先切換到「R 參考書專區」；接著在相同分類、作者與版次（2006）中，依冊次 v.8 再依複本 c.2 排列，因此緊鄰在 v.8（第一本）之後、v.9 之前！`
+      }
+    ];
+
+    const SORT_LEVELS = [
+      {
+        id: `sort-1`,
+        title: `排架關 1：小數點逐位與自然數序`,
+        instruction: `請將這 5 本教育類與文學類圖書，由左至右依正確索書號順序排列：`,
+        items: [
+          { id: `s1-c`, title: `中國教育史`, call: `520.92 8432`, rank: 3 },
+          { id: `s1-a`, title: `教育哲學`, call: `520.11 8124`, rank: 1 },
+          { id: `s1-e`, title: `臺灣教育史`, call: `520.933 8314`, rank: 4 },
+          { id: `s1-b`, title: `西洋教育學說`, call: `520.14 8263`, rank: 2 },
+          { id: `s1-d`, title: `星期六的圖書館`, call: `874.599 8422`, rank: 5 }
+        ],
+        explanation: `正確由左至右順序為：520.11 → 520.14 → 520.92 → 520.933 → 874.599。關鍵在於 520.92（.92）比 520.933（.933）小，因為小數第二位 2 < 3！`
+      },
+      {
+        id: `sort-2`,
+        title: `排架關 2：同作者號與冒號自然數序`,
+        instruction: `以下 5 本書全在 192.1（修身），請依作者號、作品號(-)與作者區分號(:)由左至右排好：`,
+        items: [
+          { id: `s2-d`, title: `第三作者（:10 實例）`, call: `192.1 8335:10`, rank: 5 },
+          { id: `s2-b`, title: `路是無限的寬廣`, call: `192.1 8335-2`, rank: 2 },
+          { id: `s2-c`, title: `馬爾騰勵志散文`, call: `192.1 8335:2`, rank: 3 },
+          { id: `s2-a`, title: `創造自己的命運`, call: `192.1 8335`, rank: 1 },
+          { id: `s2-e`, title: `第二作者作品三`, call: `192.1 8335:2-3`, rank: 4 }
+        ],
+        explanation: `正確順序：8335 → 8335-2 → 8335:2 → 8335:2-3 → 8335:10。特別注意作者區分號「依自然數序排列」，因此 :2 排在 :10 之前，不可當成文字 1 < 2 排序！`
+      }
+    ];
+
+    /* Application State */
+    const appState = {
+      selectedClcIndex: 0,
+      showRhyme: true,
+      quizAnswers: {},
+      selectedPresetId: `full`,
+      selectedPartKey: `special`,
+      authorEra: `8`,
+      authorName: `林語堂`,
+      authorChars: [
+        { char: `林`, first: 2, last: 5 },
+        { char: `語`, first: 1, last: 2 },
+        { char: `堂`, first: 3, last: 2 }
+      ],
+      challengeMode: `locate`,
+      locateLevelIndex: 0,
+      sortLevelIndex: 0,
+      selectedZone: `general`,
+      selectedSlot: null,
+      sortOrderIds: [],
+      completedLevels: []
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedClcIndex: appState.selectedClcIndex,
+            showRhyme: appState.showRhyme,
+            quizAnswers: appState.quizAnswers,
+            selectedPresetId: appState.selectedPresetId,
+            selectedPartKey: appState.selectedPartKey,
+            authorEra: appState.authorEra,
+            authorName: appState.authorName,
+            authorChars: appState.authorChars,
+            challengeMode: appState.challengeMode,
+            locateLevelIndex: appState.locateLevelIndex,
+            sortLevelIndex: appState.sortLevelIndex,
+            completedLevels: appState.completedLevels
+          });
+        } catch (err) {
+          /* Ignore storage error in non-host environments */
+        }
+      }
+    }
+
+    function updateHeroProgress() {
+      const valEl = document.getElementById(`hero-progress-val`);
+      const noteEl = document.getElementById(`hero-progress-note`);
+      const scoreTagEl = document.getElementById(`challenge-score-tag`);
+      const count = appState.completedLevels.length;
+      if (valEl) valEl.textContent = `${count} / 6`;
+      if (scoreTagEl) scoreTagEl.textContent = `已完成 ${count} / 6 關`;
+      if (noteEl) {
+        if (count === 0) {
+          noteEl.textContent = `完成下方單元三互動關卡以紀錄學習進度。`;
+        } else if (count < 6) {
+          noteEl.textContent = `已通過 ${count} 個書架定位與排架挑戰，繼續完成剩餘關卡。`;
+        } else {
+          noteEl.textContent = `恭喜！您已掌握全部 6 個實體書架定位與排序挑戰。`;
+        }
+      }
+    }
+
+    /* UNIT 1 RENDERING & HANDLERS */
+    function renderClcGrid() {
+      const grid = document.getElementById(`clc-class-grid`);
+      if (!grid) return;
+      grid.innerHTML = CLC_CLASSES.map((item, idx) => {
+        const pressed = idx === appState.selectedClcIndex ? `true` : `false`;
+        const rhymeHtml = appState.showRhyme
+          ? `<span class="clc-btn__rhyme">${item.rhyme}</span>`
+          : `<span class="clc-btn__rhyme">${item.en}</span>`;
+        return `
+          <button type="button" class="clc-btn" aria-pressed="${pressed}" onclick="selectClcClass(${idx})">
+            <span class="clc-btn__head">
+              <span class="clc-btn__code">${item.code}</span>
+              <span class="clc-btn__name">${item.name}</span>
+            </span>
+            ${rhymeHtml}
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderClcDetail() {
+      const panel = document.getElementById(`clc-detail-panel`);
+      if (!panel) return;
+      const item = CLC_CLASSES[appState.selectedClcIndex] || CLC_CLASSES[0];
+      const levelsHtml = item.levels.map((lv, i) => `
+        <div class="hierarchy-step" data-level="${i + 1}">
+          <span class="hierarchy-step__level">${lv.level}</span>
+          <div class="hierarchy-step__content">
+            <span class="hierarchy-step__num">${lv.num}</span>
+            <span>${lv.label}</span>
+          </div>
+        </div>
+      `).join(``);
+
+      const booksHtml = item.examples.map(ex => `
+        <div class="example-book-row">
+          <span>${ex.title}</span>
+          <span class="example-book-row__call">${ex.call}</span>
+        </div>
+      `).join(``);
+
+      panel.innerHTML = `
+        <div class="clc-detail__top">
+          <div>
+            <span class="clc-detail__code">${item.code} ${item.name}</span>
+          </div>
+          <span class="clc-detail__en">${item.en}</span>
+        </div>
+        <div class="inset" style="padding: var(--space-sm) var(--space-md);">
+          <p class="inset__title">記憶口訣：${item.rhyme}</p>
+          <p style="font-size: 0.95rem;">${item.summary}</p>
+        </div>
+        <div>
+          <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">四級層屬展開實例</span>
+          <div class="hierarchy-steps">${levelsHtml}</div>
+        </div>
+        <div class="example-books">
+          <span class="field-label" style="margin-bottom: var(--space-xs);">代表性館藏類號參考</span>
+          ${booksHtml}
+        </div>
+      `;
+    }
+
+    function selectClcClass(index) {
+      appState.selectedClcIndex = index;
+      renderClcGrid();
+      renderClcDetail();
+      persistState();
+    }
+
+    function toggleRhymeDisplay() {
+      appState.showRhyme = !appState.showRhyme;
+      const btn = document.getElementById(`toggle-rhyme-btn`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.showRhyme ? `true` : `false`);
+        btn.textContent = appState.showRhyme ? `顯示記憶口訣：開啟` : `顯示記憶口訣：關閉`;
+      }
+      renderClcGrid();
+      persistState();
+    }
+
+    function renderUnit1Quiz() {
+      const container = document.getElementById(`unit1-quiz-grid`);
+      if (!container) return;
+      container.innerHTML = UNIT1_QUIZ.map(q => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.answerIndex;
+        const optionsHtml = q.options.map((opt, idx) => {
+          const pressed = chosen === idx ? `true` : `false`;
+          return `
+            <button type="button" class="button--secondary" aria-pressed="${pressed}" onclick="answerUnit1Quiz('${q.id}', ${idx})">
+              ${opt}
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="topic-card__feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+               <strong>${isCorrect ? `判斷正確：` : `再想一下：`}</strong>${q.explanation}
+             </div>`
+          : ``;
+
+        return `
+          <div class="topic-card">
+            <strong style="line-height: 1.45;">${q.prompt}</strong>
+            <div class="topic-card__options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerUnit1Quiz(qid, optIndex) {
+      appState.quizAnswers[qid] = optIndex;
+      renderUnit1Quiz();
+      persistState();
+    }
+
+    /* UNIT 2 RENDERING & HANDLERS */
+    function renderAnatomyPresets() {
+      const row = document.getElementById(`anatomy-preset-row`);
+      if (!row) return;
+      row.innerHTML = ANATOMY_PRESETS.map(p => `
+        <button type="button" class="button--secondary" aria-pressed="${p.id === appState.selectedPresetId ? `true` : `false`}" onclick="selectAnatomyPreset('${p.id}')">
+          ${p.label}
+        </button>
+      `).join(``);
+    }
+
+    function renderAnatomyStage() {
+      const preset = ANATOMY_PRESETS.find(p => p.id === appState.selectedPresetId) || ANATOMY_PRESETS[0];
+      let activePart = preset.parts.find(pt => pt.key === appState.selectedPartKey);
+      if (!activePart) {
+        activePart = preset.parts[0];
+        appState.selectedPartKey = activePart.key;
+      }
+
+      const tagEl = document.getElementById(`anatomy-case-tag`);
+      const titleEl = document.getElementById(`spine-book-title`);
+      const focusTitleEl = document.getElementById(`anatomy-focus-title`);
+      const focusDescEl = document.getElementById(`anatomy-focus-desc`);
+      const focusTipEl = document.getElementById(`anatomy-focus-tip`);
+      if (tagEl) tagEl.textContent = preset.tag;
+      if (titleEl) titleEl.textContent = preset.bookTitle;
+      if (focusTitleEl) focusTitleEl.textContent = `${activePart.name}（${activePart.token}）`;
+      if (focusDescEl) focusDescEl.textContent = activePart.desc;
+      if (focusTipEl) focusTipEl.textContent = activePart.tip;
+
+      const tokensWrap = document.getElementById(`spine-call-tokens`);
+      if (tokensWrap) {
+        const linesMap = {};
+        preset.parts.forEach(pt => {
+          if (!linesMap[pt.line]) linesMap[pt.line] = [];
+          linesMap[pt.line].push(pt);
+        });
+        const sortedLines = Object.keys(linesMap).sort((a, b) => Number(a) - Number(b));
+        tokensWrap.innerHTML = sortedLines.map(ln => {
+          const btns = linesMap[ln].map(pt => `
+            <button type="button" class="call-token" aria-pressed="${pt.key === activePart.key ? `true` : `false`}" onclick="selectAnatomyPart('${pt.key}')">
+              ${pt.token}
+            </button>
+          `).join(``);
+          return `<div class="call-token-line">${btns}</div>`;
+        }).join(``);
+      }
+
+      const listEl = document.getElementById(`anatomy-parts-list`);
+      if (listEl) {
+        listEl.innerHTML = preset.parts.map(pt => `
+          <button type="button" class="anatomy-card" aria-pressed="${pt.key === activePart.key ? `true` : `false`}" onclick="selectAnatomyPart('${pt.key}')">
+            <div class="anatomy-card__row">
+              <span class="anatomy-card__name">${pt.name}</span>
+              <span class="anatomy-card__val">${pt.token}</span>
+            </div>
+            <p class="anatomy-card__desc">${pt.desc}</p>
+          </button>
+        `).join(``);
+      }
+    }
+
+    function selectAnatomyPreset(id) {
+      appState.selectedPresetId = id;
+      const preset = ANATOMY_PRESETS.find(p => p.id === id);
+      if (preset && preset.parts.length > 0) {
+        appState.selectedPartKey = preset.parts[0].key;
+      }
+      renderAnatomyPresets();
+      renderAnatomyStage();
+      persistState();
+    }
+
+    function selectAnatomyPart(key) {
+      appState.selectedPartKey = key;
+      renderAnatomyStage();
+      persistState();
+    }
+
+    /* UNIT 2B: Author 5-Stroke Calculator */
+    function handleAuthorNameInput(val) {
+      appState.authorName = val;
+      const chars = Array.from(val.trim()).slice(0, 3);
+      while (chars.length < 3) chars.push(`字`);
+      appState.authorChars = chars.map((ch, idx) => {
+        const known = KNOWN_CHAR_STROKES[ch];
+        if (known) {
+          return { char: ch, first: known[0], last: known[1] };
+        }
+        const prev = appState.authorChars[idx] || { first: 2, last: 2 };
+        return { char: ch, first: prev.first, last: prev.last };
+      });
+      renderStrokeLab();
+      updateAuthorCodeDisplay();
+    }
+
+    function loadAuthorPreset(key) {
+      const eraSel = document.getElementById(`author-era-select`);
+      const nameInp = document.getElementById(`author-name-input`);
+      if (key === `lin`) {
+        appState.authorEra = `8`;
+        appState.authorName = `林語堂`;
+        appState.authorChars = [
+          { char: `林`, first: 2, last: 5 },
+          { char: `語`, first: 1, last: 2 },
+          { char: `堂`, first: 3, last: 2 }
+        ];
+      } else {
+        appState.authorEra = `8`;
+        appState.authorName = `文建會`;
+        appState.authorChars = [
+          { char: `文`, first: 1, last: 5 },
+          { char: `建`, first: 2, last: 5 },
+          { char: `會`, first: 4, last: 2 }
+        ];
+      }
+      if (eraSel) eraSel.value = appState.authorEra;
+      if (nameInp) nameInp.value = appState.authorName;
+      renderStrokeLab();
+      updateAuthorCodeDisplay();
+    }
+
+    function setCharStroke(charIdx, which, strokeVal) {
+      if (!appState.authorChars[charIdx]) return;
+      appState.authorChars[charIdx][which] = strokeVal;
+      renderStrokeLab();
+      updateAuthorCodeDisplay();
+    }
+
+    function renderStrokeLab() {
+      const grid = document.getElementById(`stroke-chars-grid`);
+      if (!grid) return;
+      grid.innerHTML = appState.authorChars.map((item, idx) => {
+        const sum = item.first + item.last;
+        const firstBtns = STROKES.map(st => `
+          <button type="button" class="stroke-chip" aria-pressed="${item.first === st.id ? `true` : `false`}" onclick="setCharStroke(${idx}, 'first', ${st.id})">
+            ${st.label}
+          </button>
+        `).join(``);
+        const lastBtns = STROKES.map(st => `
+          <button type="button" class="stroke-chip" aria-pressed="${item.last === st.id ? `true` : `false`}" onclick="setCharStroke(${idx}, 'last', ${st.id})">
+            ${st.label}
+          </button>
+        `).join(``);
+
+        return `
+          <div class="stroke-char-card">
+            <div class="stroke-char-card__head">
+              <span class="stroke-char-card__char">${item.char}</span>
+              <span class="stroke-char-card__sum">${item.first} + ${item.last} = ${sum}</span>
+            </div>
+            <div class="stroke-pick-row">
+              <span class="field-hint">首筆筆形</span>
+              <div class="stroke-pick-btns">${firstBtns}</div>
+            </div>
+            <div class="stroke-pick-row">
+              <span class="field-hint">尾筆筆形</span>
+              <div class="stroke-pick-btns">${lastBtns}</div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function updateAuthorCodeDisplay() {
+      const eraSel = document.getElementById(`author-era-select`);
+      if (eraSel) appState.authorEra = eraSel.value;
+      const sums = appState.authorChars.map(c => c.first + c.last);
+      const code = `${appState.authorEra}${sums.join(``)}`;
+      const formulaParts = appState.authorChars.map(c => `${c.char}(${c.first}+${c.last}=${c.first + c.last})`);
+      const formulaEl = document.getElementById(`lab-formula-text`);
+      const codeEl = document.getElementById(`lab-result-code`);
+      if (formulaEl) formulaEl.textContent = `時代碼 ${appState.authorEra} ＋ ${formulaParts.join(` ＋ `)}`;
+      if (codeEl) codeEl.textContent = code;
+      persistState();
+    }
+
+    /* UNIT 3: SHELF CHALLENGE */
+    function markLevelCompleted(levelId) {
+      if (!appState.completedLevels.includes(levelId)) {
+        appState.completedLevels.push(levelId);
+        updateHeroProgress();
+        persistState();
+      }
+    }
+
+    function switchChallengeMode(mode) {
+      appState.challengeMode = mode;
+      appState.selectedSlot = null;
+      const locBtn = document.getElementById(`mode-locate-btn`);
+      const sortBtn = document.getElementById(`mode-sort-btn`);
+      if (locBtn) locBtn.setAttribute(`aria-pressed`, mode === `locate` ? `true` : `false`);
+      if (sortBtn) sortBtn.setAttribute(`aria-pressed`, mode === `sort` ? `true` : `false`);
+
+      if (mode === `sort`) {
+        initSortLevelOrder();
+      }
+      renderChallengeArea();
+      persistState();
+    }
+
+    function initSortLevelOrder() {
+      const lvl = SORT_LEVELS[appState.sortLevelIndex] || SORT_LEVELS[0];
+      appState.sortOrderIds = lvl.items.map(it => it.id);
+    }
+
+    function selectChallengeLevel(index) {
+      appState.selectedSlot = null;
+      appState.selectedZone = `general`;
+      if (appState.challengeMode === `locate`) {
+        appState.locateLevelIndex = index;
+      } else {
+        appState.sortLevelIndex = index;
+        initSortLevelOrder();
+      }
+      hideChallengeFeedback();
+      renderChallengeArea();
+      persistState();
+    }
+
+    function selectShelfZone(zone) {
+      appState.selectedZone = zone;
+      const gBtn = document.getElementById(`zone-general-btn`);
+      const rBtn = document.getElementById(`zone-ref-btn`);
+      if (gBtn) gBtn.setAttribute(`aria-pressed`, zone === `general` ? `true` : `false`);
+      if (rBtn) rBtn.setAttribute(`aria-pressed`, zone === `reference` ? `true` : `false`);
+      const lbl = document.getElementById(`shelf-zone-label`);
+      if (lbl) lbl.textContent = zone === `reference` ? `目前檢視：R 參考書專區` : `目前檢視：一般開架書庫`;
+    }
+
+    function selectShelfSlot(slotIndex) {
+      appState.selectedSlot = slotIndex;
+      renderShelfRow();
+    }
+
+    function moveSortBook(idx, direction) {
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= appState.sortOrderIds.length) return;
+      const copy = appState.sortOrderIds.slice();
+      const tmp = copy[idx];
+      copy[idx] = copy[targetIdx];
+      copy[targetIdx] = tmp;
+      appState.sortOrderIds = copy;
+      hideChallengeFeedback();
+      renderShelfRow();
+    }
+
+    function hideChallengeFeedback() {
+      const box = document.getElementById(`challenge-feedback-box`);
+      const nextBtn = document.getElementById(`next-level-btn`);
+      if (box) box.style.display = `none`;
+      if (nextBtn) nextBtn.style.display = `none`;
+    }
+
+    function renderChallengeArea() {
+      const levelRow = document.getElementById(`level-selector-row`);
+      const banner = document.getElementById(`challenge-banner`);
+      const zoneWrap = document.getElementById(`zone-selector-wrap`);
+      const submitLabel = document.getElementById(`submit-challenge-label`);
+      const hintText = document.getElementById(`challenge-hint-text`);
+      const zoneLabel = document.getElementById(`shelf-zone-label`);
+
+      if (appState.challengeMode === `locate`) {
+        if (levelRow) {
+          levelRow.innerHTML = LOCATE_LEVELS.map((lv, idx) => {
+            const done = appState.completedLevels.includes(lv.id) ? ` ✓` : ``;
+            return `
+              <button type="button" class="button--secondary" aria-pressed="${idx === appState.locateLevelIndex ? `true` : `false`}" onclick="selectChallengeLevel(${idx})">
+                ${lv.title}${done}
+              </button>
+            `;
+          }).join(``);
+        }
+        const lvl = LOCATE_LEVELS[appState.locateLevelIndex] || LOCATE_LEVELS[0];
+        if (banner) {
+          banner.innerHTML = `
+            <div>
+              <span class="field-hint">待上架／待尋目標圖書</span>
+              <div style="font-weight: 800; font-size: 1.15rem;">${lvl.targetTitle}</div>
+            </div>
+            <div class="target-book-banner__call">${lvl.targetCall}</div>
+          `;
+        }
+        if (zoneWrap) {
+          zoneWrap.style.display = lvl.needsZone ? `flex` : `none`;
+          if (lvl.needsZone) selectShelfZone(appState.selectedZone);
+        }
+        if (!lvl.needsZone && zoneLabel) {
+          zoneLabel.textContent = `目前檢視：一般開架書庫`;
+        }
+        if (submitLabel) submitLabel.textContent = `確認插入位置`;
+        if (hintText) hintText.textContent = `點擊書本之間的「放這裡」插槽，再按下確認。`;
+      } else {
+        if (levelRow) {
+          levelRow.innerHTML = SORT_LEVELS.map((lv, idx) => {
+            const done = appState.completedLevels.includes(lv.id) ? ` ✓` : ``;
+            return `
+              <button type="button" class="button--secondary" aria-pressed="${idx === appState.sortLevelIndex ? `true` : `false`}" onclick="selectChallengeLevel(${idx})">
+                ${lv.title}${done}
+              </button>
+            `;
+          }).join(``);
+        }
+        const lvl = SORT_LEVELS[appState.sortLevelIndex] || SORT_LEVELS[0];
+        if (banner) {
+          banner.innerHTML = `
+            <div>
+              <span class="field-hint">書架整理員任務</span>
+              <div style="font-weight: 700;">${lvl.instruction}</div>
+            </div>
+            <span class="status-tag">由左（小）→ 右（大）</span>
+          `;
+        }
+        if (zoneWrap) zoneWrap.style.display = `none`;
+        if (zoneLabel) zoneLabel.textContent = `調整模式：使用 ← / → 按鈕移動書本順序`;
+        if (submitLabel) submitLabel.textContent = `檢查排架順序`;
+        if (hintText) hintText.textContent = `利用每本書下方的 ← / → 按鈕調換位置，完成後按「檢查排架順序」。`;
+      }
+
+      renderShelfRow();
+    }
+
+    function renderShelfRow(sortCheckResults) {
+      const row = document.getElementById(`interactive-shelf-row`);
+      if (!row) return;
+
+      if (appState.challengeMode === `locate`) {
+        const lvl = LOCATE_LEVELS[appState.locateLevelIndex] || LOCATE_LEVELS[0];
+        let html = ``;
+        for (let i = 0; i <= lvl.books.length; i++) {
+          const pressed = appState.selectedSlot === i ? `true` : `false`;
+          html += `
+            <button type="button" class="shelf-slot-btn" aria-pressed="${pressed}" onclick="selectShelfSlot(${i})" aria-label="插入位置 ${i + 1}">
+              <span>＋</span>
+              <span>放這裡</span>
+            </button>
+          `;
+          if (i < lvl.books.length) {
+            const bk = lvl.books[i];
+            html += `
+              <div class="shelf-book">
+                <span class="shelf-book__title">${bk.title}</span>
+                <div class="shelf-book__sticker">${bk.call}</div>
+              </div>
+            `;
+          }
+        }
+        row.innerHTML = html;
+      } else {
+        const lvl = SORT_LEVELS[appState.sortLevelIndex] || SORT_LEVELS[0];
+        if (appState.sortOrderIds.length !== lvl.items.length) {
+          initSortLevelOrder();
+        }
+        row.innerHTML = appState.sortOrderIds.map((id, idx) => {
+          const item = lvl.items.find(it => it.id === id) || lvl.items[0];
+          let statusClass = ``;
+          if (sortCheckResults && typeof sortCheckResults[idx] === `boolean`) {
+            statusClass = sortCheckResults[idx] ? `shelf-book--correct` : `shelf-book--wrong`;
+          }
+          return `
+            <div class="shelf-book ${statusClass}" style="min-height: 256px;">
+              <span class="shelf-book__title">${item.title}</span>
+              <div style="width: 100%; display: grid; gap: 6px;">
+                <div class="shelf-book__sticker">${item.call}</div>
+                <div class="sort-controls">
+                  <button type="button" class="sort-move-btn" onclick="moveSortBook(${idx}, -1)" ${idx === 0 ? `disabled` : ``} aria-label="向左移動 ${item.title}">←</button>
+                  <button type="button" class="sort-move-btn" onclick="moveSortBook(${idx}, 1)" ${idx === appState.sortOrderIds.length - 1 ? `disabled` : ``} aria-label="向右移動 ${item.title}">→</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function submitCurrentChallenge() {
+      const box = document.getElementById(`challenge-feedback-box`);
+      const titleEl = document.getElementById(`challenge-feedback-title`);
+      const bodyEl = document.getElementById(`challenge-feedback-body`);
+      const nextBtn = document.getElementById(`next-level-btn`);
+      if (!box || !titleEl || !bodyEl) return;
+
+      box.style.display = `block`;
+      box.classList.remove(`inset--positive`, `inset--error`);
+
+      if (appState.challengeMode === `locate`) {
+        const lvl = LOCATE_LEVELS[appState.locateLevelIndex] || LOCATE_LEVELS[0];
+        if (appState.selectedSlot === null) {
+          box.classList.add(`inset--error`);
+          titleEl.textContent = `尚未選擇書架位置`;
+          bodyEl.textContent = `請先在書架上點擊一個虛線「放這裡」插槽，代表您認為這本書應擺放的位置。`;
+          return;
+        }
+        if (lvl.needsZone && appState.selectedZone !== lvl.correctZone) {
+          box.classList.add(`inset--error`);
+          titleEl.textContent = `館藏分區不對喔！`;
+          bodyEl.textContent = `這本書的索書號開頭有特藏號「R」，代表它屬於「R 參考書專區」，請先切換上方館藏區域再確認位置。`;
+          return;
+        }
+        if (appState.selectedSlot === lvl.correctSlot) {
+          box.classList.add(`inset--positive`);
+          titleEl.textContent = `完全正確！成功找到書位`;
+          bodyEl.textContent = lvl.explanation;
+          markLevelCompleted(lvl.id);
+          renderChallengeArea();
+          if (nextBtn && appState.locateLevelIndex < LOCATE_LEVELS.length - 1) {
+            nextBtn.style.display = `inline-flex`;
+          }
+        } else {
+          box.classList.add(`inset--error`);
+          titleEl.textContent = `位置有一點偏差，再核對看看`;
+          bodyEl.textContent = `提示：請逐位比較分類號小數點後的數字，並留意作者號與冒號、槓號的前後順序。`;
+        }
+      } else {
+        const lvl = SORT_LEVELS[appState.sortLevelIndex] || SORT_LEVELS[0];
+        const results = appState.sortOrderIds.map((id, idx) => {
+          const item = lvl.items.find(it => it.id === id);
+          return item && item.rank === idx + 1;
+        });
+        const allOk = results.every(Boolean);
+        renderShelfRow(results);
+
+        if (allOk) {
+          box.classList.add(`inset--positive`);
+          titleEl.textContent = `排架完成！全部 5 本書順序正確`;
+          bodyEl.textContent = lvl.explanation;
+          markLevelCompleted(lvl.id);
+          renderChallengeArea();
+          renderShelfRow(results);
+          if (nextBtn && appState.sortLevelIndex < SORT_LEVELS.length - 1) {
+            nextBtn.style.display = `inline-flex`;
+          }
+        } else {
+          box.classList.add(`inset--error`);
+          titleEl.textContent = `還有幾本書的順序需要調整`;
+          bodyEl.textContent = `紅色框標記的書籍目前尚未在正確順位上，請再核對小數點逐位或冒號自然數序，調整後再檢查一次。`;
+        }
+      }
+    }
+
+    function goToNextLevel() {
+      if (appState.challengeMode === `locate` && appState.locateLevelIndex < LOCATE_LEVELS.length - 1) {
+        selectChallengeLevel(appState.locateLevelIndex + 1);
+      } else if (appState.challengeMode === `sort` && appState.sortLevelIndex < SORT_LEVELS.length - 1) {
+        selectChallengeLevel(appState.sortLevelIndex + 1);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      const lbl = document.getElementById(`reset-progress-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (lbl) lbl.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (lbl) lbl.textContent = `重設挑戰紀錄`;
+      appState.completedLevels = [];
+      appState.quizAnswers = {};
+      appState.selectedSlot = null;
+      hideChallengeFeedback();
+      updateHeroProgress();
+      renderUnit1Quiz();
+      renderChallengeArea();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedClcIndex === `number`) appState.selectedClcIndex = saved.selectedClcIndex;
+            if (typeof saved.showRhyme === `boolean`) appState.showRhyme = saved.showRhyme;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.selectedPresetId === `string`) appState.selectedPresetId = saved.selectedPresetId;
+            if (typeof saved.selectedPartKey === `string`) appState.selectedPartKey = saved.selectedPartKey;
+            if (typeof saved.authorEra === `string`) appState.authorEra = saved.authorEra;
+            if (typeof saved.authorName === `string`) appState.authorName = saved.authorName;
+            if (Array.isArray(saved.authorChars)) appState.authorChars = saved.authorChars;
+            if (typeof saved.challengeMode === `string`) appState.challengeMode = saved.challengeMode;
+            if (typeof saved.locateLevelIndex === `number`) appState.locateLevelIndex = saved.locateLevelIndex;
+            if (typeof saved.sortLevelIndex === `number`) appState.sortLevelIndex = saved.sortLevelIndex;
+            if (Array.isArray(saved.completedLevels)) appState.completedLevels = saved.completedLevels;
+          }
+        } catch (err) {
+          /* Fallback to default initial state */
+        }
+      }
+
+      const eraSel = document.getElementById(`author-era-select`);
+      const nameInp = document.getElementById(`author-name-input`);
+      const rhymeBtn = document.getElementById(`toggle-rhyme-btn`);
+      const locBtn = document.getElementById(`mode-locate-btn`);
+      const sortBtn = document.getElementById(`mode-sort-btn`);
+
+      if (eraSel) eraSel.value = appState.authorEra;
+      if (nameInp) nameInp.value = appState.authorName;
+      if (rhymeBtn) {
+        rhymeBtn.setAttribute(`aria-pressed`, appState.showRhyme ? `true` : `false`);
+        rhymeBtn.textContent = appState.showRhyme ? `顯示記憶口訣：開啟` : `顯示記憶口訣：關閉`;
+      }
+      if (locBtn) locBtn.setAttribute(`aria-pressed`, appState.challengeMode === `locate` ? `true` : `false`);
+      if (sortBtn) sortBtn.setAttribute(`aria-pressed`, appState.challengeMode === `sort` ? `true` : `false`);
+
+      renderClcGrid();
+      renderClcDetail();
+      renderUnit1Quiz();
+      renderAnatomyPresets();
+      renderAnatomyStage();
+      renderStrokeLab();
+      updateAuthorCodeDisplay();
+      initSortLevelOrder();
+      renderChallengeArea();
+      updateHeroProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
